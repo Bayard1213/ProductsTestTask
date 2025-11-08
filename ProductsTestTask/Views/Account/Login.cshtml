@@ -1,0 +1,77 @@
+﻿@using ProductsTestTask.ViewModels
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Логин";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">
+                        <i class="fas fa-lock"></i> Управление продуктами
+                    </h2>
+
+                    @if (ViewData["ReturnUrl"] != null)
+                    {
+                        <div class="alert alert-info">
+                            Для доступа необходимо авторизоваться
+                        </div>
+                    }
+
+                    @if (!ViewContext.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show">
+                            <strong>Ошибка!</strong>
+                            @Html.ValidationSummary(false, "", new { @class = "mb-0" })
+                        </div>
+                    }
+
+                    <form method="post" asp-action="Login">
+                        <div class="form-group mb-3">
+                            <label asp-for="Username" class="form-label">Логин</label>
+                            <input asp-for="Username" class="form-control form-control-lg"
+                                   placeholder="Введите логин" autofocus />
+                            <span asp-validation-for="Username" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Password" class="form-label">Пароль</label>
+                            <input asp-for="Password" class="form-control form-control-lg"
+                                   placeholder="Введите пароль" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input asp-for="RememberMe" class="form-check-input" type="checkbox" />
+                            <label asp-for="RememberMe" class="form-check-label">
+                                Запомнить меня
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-sign-in-alt"></i> Войти
+                        </button>
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <div class="alert alert-info small">
+                        <strong>Демо учетные данные:</strong>
+                        <br />Логин: <code>user</code>
+                        <br />Пароль: <code>user</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

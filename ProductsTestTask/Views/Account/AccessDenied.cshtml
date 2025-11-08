@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Доступ запрещен";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger">
+        <h4 class="alert-heading">
+            <i class="fas fa-ban"></i> Доступ запрещен
+        </h4>
+        <p>У вас нет прав доступа к этому разделу.</p>
+        <hr />
+        <a href="/" class="btn btn-primary">
+            <i class="fas fa-home"></i> На главную
+        </a>
+        <a href="javascript:history.back()" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Назад
+        </a>
+    </div>
+</div>

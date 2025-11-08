@@ -1,0 +1,115 @@
+﻿@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Список продуктов";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>
+                <i class="fas fa-list"></i> Управление продуктами
+            </h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="@Url.Action("Create")" class="btn btn-success btn-lg">
+                <i class="fas fa-plus"></i> Добавить новый продукт
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <strong>Успех!</strong> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <strong>Ошибка!</strong> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center py-5">
+            <i class="fas fa-inbox fa-2x mb-3"></i>
+            <p>Нет продуктов. <a href="@Url.Action("Create")">Создайте первый</a></p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Цена</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model)
+                    {
+                        <tr>
+                            <td class="align-middle">
+                                <span class="badge bg-secondary">@product.Id</span>
+                            </td>
+                            <td class="align-middle">
+                                <strong>@product.Name</strong>
+                            </td>
+                            <td class="align-middle">
+                                <span class="badge bg-info text-dark">@product.Price.ToString("C2")</span>
+                            </td>
+                            <td class="align-middle">
+                                <a href="@Url.Action("Edit", new { id = product.Id })"
+                                   class="btn btn-primary btn-sm">
+                                    <i class="fas fa-edit"></i> Редактировать
+                                </a>
+
+                                <button type="button" class="btn btn-danger btn-sm"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal_@product.Id">
+                                    <i class="fas fa-trash"></i> Удалить
+                                </button>
+
+                                <div class="modal fade" id="deleteModal_@product.Id" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header bg-danger text-white">
+                                                <h5 class="modal-title">Подтверждение удаления</h5>
+                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>Вы действительно хотите удалить продукт <strong>@product.Name</strong>?</p>
+                                                <p class="text-muted small">Это действие необратимо.</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                                    Отмена
+                                                </button>
+
+                                                <form method="post" action="@Url.Action("Delete", new { id = product.Id })" style="display:inline;">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-danger">
+                                                        <i class="fas fa-trash"></i> Удалить
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
